@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="subtitle">PRODUCTIVITY DASHBOARD</p>
+      <h1>AI Task Manager</h1>
+      <p>Atur pekerjaanmu, satu tugas pada satu waktu.</p>
+    </header>
+
+    <section class="task-form">
+      <input
+        type="text"
+        id="taskInput"
+        placeholder="Apa yang ingin kamu kerjakan?"
+      >
+      <button id="addButton">+ Tambah</button>
+    </section>
+
+    <section class="stats">
+      <div>
+        <strong id="totalTasks">0</strong>
+        <span>Total tugas</span>
+      </div>
+      <div>
+        <strong id="completedTasks">0</strong>
+        <span>Selesai</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Daftar Tugas</h2>
+      <ul id="taskList"></ul>
+      <p id="emptyMessage">Belum ada tugas. Yuk, mulai!</p>
+    </section>
+
+    <footer>Made with AI assistance</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
