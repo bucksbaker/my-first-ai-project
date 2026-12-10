@@ -6,8 +6,21 @@ const totalTasks = document.getElementById("totalTasks");
 const completedTasks = document.getElementById("completedTasks");
 const emptyMessage = document.getElementById("emptyMessage");
 
+let tasks = [];
 let currentFilter = "all";
 
+// Load saved tasks
+try {
+  const savedTasks = JSON.parse(
+    localStorage.getItem("aiTasks") || "[]"
+  );
+
+  tasks = Array.isArray(savedTasks) ? savedTasks : [];
+} catch {
+  tasks = [];
+}
+
+// Filter buttons
 document.querySelectorAll(".filter").forEach(button => {
   button.addEventListener("click", () => {
     currentFilter = button.dataset.filter;
@@ -20,42 +33,39 @@ document.querySelectorAll(".filter").forEach(button => {
   });
 });
 
-let tasks = [];
-
-try {
-  const savedTasks = JSON.parse(
-    localStorage.getItem("aiTasks") || "[]"
-  );
-
-  tasks = Array.isArray(savedTasks) ? savedTasks : [];
-} catch {
-  tasks = [];
-}
-
+// Save tasks
 function saveTasks() {
   localStorage.setItem("aiTasks", JSON.stringify(tasks));
 }
 
+// Update statistics
 function updateStats() {
   totalTasks.textContent = tasks.length;
 
   completedTasks.textContent =
     tasks.filter(task => task.completed).length;
-
-  emptyMessage.style.display =
-    tasks.length === 0 ? "block" : "none";
 }
 
+// Render tasks
 function renderTasks() {
   taskList.innerHTML = "";
 
   const filteredTasks = tasks.filter(task => {
-  if (currentFilter === "active") return !task.completed;
-  if (currentFilter === "completed") return task.completed;
-  return true;
-});
+    if (currentFilter === "active") {
+      return !task.completed;
+    }
 
-filteredTasks.forEach(task => {
+    if (currentFilter === "completed") {
+      return task.completed;
+    }
+
+    return true;
+  });
+
+  emptyMessage.style.display =
+    filteredTasks.length === 0 ? "block" : "none";
+
+  filteredTasks.forEach(task => {
     const li = document.createElement("li");
     li.className = "task-item";
 
@@ -93,6 +103,7 @@ filteredTasks.forEach(task => {
   updateStats();
 }
 
+// Add task
 function addTask() {
   const text = taskInput.value.trim();
 
@@ -122,4 +133,5 @@ taskInput.addEventListener("keydown", event => {
   }
 });
 
+// Initial render
 renderTasks();
