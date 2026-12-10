@@ -35,11 +35,18 @@
       </div>
     </section>
 
-    <section>
-      <h2>Daftar Tugas</h2>
-      <ul id="taskList"></ul>
-      <p id="emptyMessage">Belum ada tugas. Yuk, mulai!</p>
-    </section>
+<section>
+  <h2>Daftar Tugas</h2>
+
+  <div class="filters">
+    <button class="filter active" data-filter="all">Semua</button>
+    <button class="filter" data-filter="active">Aktif</button>
+    <button class="filter" data-filter="completed">Selesai</button>
+  </div>
+
+  <ul id="taskList"></ul>
+  <p id="emptyMessage">Belum ada tugas. Yuk, mulai!</p>
+</section>
 
     <footer>Made with AI assistance</footer>
   </main>
