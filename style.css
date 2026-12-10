@@ -189,3 +189,32 @@ footer {
     width: 100%;
   }
 }
+
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter {
+  background: #334155;
+  color: #cbd5e1;
+  padding: 10px 16px;
+}
+
+.filter.active {
+  background: #8b5cf6;
+  color: white;
+}
+
+.filter:hover {
+  background: #7c3aed;
+}
+
+@media (max-width: 400px) {
+  .filters {
+    flex-wrap: wrap;
+  }
+}
+
