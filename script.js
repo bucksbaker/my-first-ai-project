@@ -20,14 +20,19 @@ try {
   tasks = [];
 }
 
-// Filter buttons
-document.querySelectorAll(".filter").forEach(button => {
+// Get filter buttons
+const filterButtons = document.querySelectorAll(".filter");
+
+// Activate filter
+filterButtons.forEach(button => {
   button.addEventListener("click", () => {
     currentFilter = button.dataset.filter;
 
-    document.querySelectorAll(".filter").forEach(item => {
-      item.classList.toggle("active", item === button);
+    filterButtons.forEach(item => {
+      item.classList.remove("active");
     });
+
+    button.classList.add("active");
 
     renderTasks();
   });
@@ -52,11 +57,11 @@ function renderTasks() {
 
   const filteredTasks = tasks.filter(task => {
     if (currentFilter === "active") {
-      return !task.completed;
+      return task.completed === false;
     }
 
     if (currentFilter === "completed") {
-      return task.completed;
+      return task.completed === true;
     }
 
     return true;
@@ -125,13 +130,15 @@ function addTask() {
   taskInput.focus();
 }
 
+// Add button event
 addButton.addEventListener("click", addTask);
 
+// Enter key event
 taskInput.addEventListener("keydown", event => {
   if (event.key === "Enter") {
     addTask();
   }
 });
 
-// Initial render
+// Initial display
 renderTasks();
