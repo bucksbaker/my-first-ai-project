@@ -6,6 +6,20 @@ const totalTasks = document.getElementById("totalTasks");
 const completedTasks = document.getElementById("completedTasks");
 const emptyMessage = document.getElementById("emptyMessage");
 
+let currentFilter = "all";
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    currentFilter = button.dataset.filter;
+
+    document.querySelectorAll(".filter").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    renderTasks();
+  });
+});
+
 let tasks = [];
 
 try {
@@ -35,7 +49,13 @@ function updateStats() {
 function renderTasks() {
   taskList.innerHTML = "";
 
-  tasks.forEach(task => {
+  const filteredTasks = tasks.filter(task => {
+  if (currentFilter === "active") return !task.completed;
+  if (currentFilter === "completed") return task.completed;
+  return true;
+});
+
+filteredTasks.forEach(task => {
     const li = document.createElement("li");
     li.className = "task-item";
 
